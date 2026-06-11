@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Agrinho 2026 - Inovação e Sustentabilidade</title>
+    <style>
+        /* --- Configurações de Cores e Fontes --- */
+        :root {
+            --primary-color: #1b4332;
+            --secondary-color: #2d6a4f;
+            --accent-color: #52b788;
+            --bg-light: #f4f7f5;
+            --text-dark: #2d3748;
+            --card-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            padding: 40px 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* --- Fundo de Floresta com Baixa Opacidade --- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08; /* Opacidade bem baixa para não atrapalhar a leitura */
+            z-index: -1;
+        }
+
+        /* --- Container Principal --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- Cabeçalho --- */
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--secondary-color);
+        }
+
+        /* --- Seções de Texto --- */
+        section {
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 12px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* --- Tabela de Cronograma --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8faf9;
+        }
+
+        tr:border-bottom {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* --- Sistema de Quiz (Marcar X) --- */
+        .quiz-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .question-card {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .question-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 15px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            border-color: var(--accent-color);
+            background: #f0fdf4;
+        }
+
+        /* Esconde o botão radio padrão */
+        .option-label input[type="radio"] {
+            display: none;
+        }
+
+        /* Caixa customizada do X */
+        .custom-x {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: transparent;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        /* Quando selecionado, exibe o X */
+        .option-label input[type="radio"]:checked + .custom-x {
+            color: #ffffff;
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .option-label input[type="radio"]:checked + .custom-x::after {
+            content: 'X';
+        }
+
+        /* --- Rodapé --- */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* --- Otimização para Impressão (PDF) --- */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            body::before {
+                opacity: 0.05; /* Garante que saia suave na tinta da impressora */
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                background: transparent;
+            }
+            .option-label {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Agrinho 2026</h1>
+            <p>Do Campo à Cidade: Tecnologia, Sustentabilidade e o Futuro da Produção</p>
+        </header>
+
+        <section>
+            <h2>1. Contextualização e Objetivos</h2>
+            <p>O Programa Agrinho, iniciativa do Serviço Nacional de Aprendizagem Rural (SENAR), chega à sua edição de 2026 reforçando o elo vital entre a inovação tecnológica no campo e o desenvolvimento sustentável. O foco deste ano reside na digitalização do agronegócio e em como as práticas de conservação ambiental garantem a segurança alimentar e a preservação dos ecossistemas.</p>
+            <p>Este projeto visa instigar nos estudantes a reflexão crítica sobre a origem dos alimentos, a importância do manejo correto do solo, a economia circular e o impacto direto do setor rural na vida urbana.</p>
+        </section>
+
+        <section>
+            <h2>2. Cronograma Estimado de Atividades</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etapa do Projeto</th>
+                        <th>Período Previsto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Alinhamento Pedagógico e Planejamento</td>
+                        <td>Março de 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Pesquisa de Campo e Desenvolvimento dos Trabalhos</td>
+                        <td>Abril a Agosto de 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Envio dos Relatórios e Redações</td>
+                        <td>Setembro de 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Banca de Avaliação e Premiação Final</td>
+                        <td>Novembro de 2026</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>3. Avaliação de Conhecimento (Marque um X na correta)</h2>
+            <div class="quiz-section">
+
+                <div class="question-card">
+                    <div class="question-title">1. Qual é o principal objetivo da "Agricultura de Precisão" no contexto atual?</div>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="q1">
+                            <span class="custom-x"></span>
+                            <span>Expandir desordenadamente as fronteiras agrícolas sobre florestas nativas.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q1">
+                            <span class="custom-x"></span>
+                            <span>Utilizar tecnologias como sensores e IA para otimizar insumos e reduzir impactos ambientais.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q1">
+                            <span class="custom-x"></span>
+                            <span>Substituir completamente a mão de obra humana por máquinas autônomas.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">2. Como as práticas ESG beneficiam o pequeno produtor rural?</div>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="q2">
+                            <span class="custom-x"></span>
+                            <span>Garantem acesso a mercados exigentes, reduzem desperdícios e promovem o desenvolvimento justo.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q2">
+                            <span class="custom-x"></span>
+                            <span>Servem apenas como estratégia de marketing, sem impacto real no campo.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q2">
+                            <span class="custom-x"></span>
+                            <span>Isentam o produtor do cumprimento das leis ambientais nacionais.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">3. O conceito de "Economia Circular" no campo refere-se a:</div>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="q3">
+                            <span class="custom-x"></span>
+                            <span>Um modelo onde resíduos (como dejetos e restos de colheita) são reutilizados como biofertilizantes ou energia.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q3">
+                            <span class="custom-x"></span>
+                            <span>A prática de vender produtos agrícolas exclusivamente em feiras locais circulares.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q3">
+                            <span class="custom-x"></span>
+                            <span>O transporte de alimentos em rotas geográficas de formato circular para economizar combustível.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">4. De que forma a preservação das bacias hidrográficas no campo impacta as cidades?</div>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="q4">
+                            <span class="custom-x"></span>
+                            <span>Não há impacto direto, pois a água utilizada permanece estritamente nas regiões agrícolas.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q4">
+                            <span class="custom-x"></span>
+                            <span>Garante a segurança hídrica e a qualidade da água que abastece os centros urbanos.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q4">
+                            <span class="custom-x"></span>
+                            <span>Aumenta desnecessariamente os custos de tratamento de água metropolitanos.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title">5. Qual o papel da sucessão familiar no agronegócio sustentável?</div>
+                    <div class="options-container">
+                        <label class="option-label">
+                            <input type="radio" name="q5">
+                            <span class="custom-x"></span>
+                            <span>Incentivar o êxodo rural massivo dos jovens em direção às grandes metrópoles.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q5">
+                            <span class="custom-x"></span>
+                            <span>Manter técnicas arcaicas de cultivo sem adaptação às novas demandas climáticas.</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="q5">
+                            <span class="custom-x"></span>
+                            <span>Capacitar as novas gerações para liderar o campo unindo tradição, tecnologia e ecologia.</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>Programa Agrinho 2026 • Cultivando Saberes, Colhendo o Futuro • Material Pedagógico de Apoio</p>
+        </footer>
+    </div>
+
+</body>
+</html>
